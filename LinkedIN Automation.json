@@ -1,0 +1,166 @@
+{
+  "name": "LinkedIN Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 14,
+              "triggerAtMinute": 42
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -224,
+        0
+      ],
+      "id": "456f8251-53d4-4176-affb-30c51b25ed40",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "You are a creative LinkedIn content creator specializing in tech updates. Write a short, engaging LinkedIn post in a friendly, interactive tone. just give the content and the spacing properly\nTopic: I have just started learning AI automation and have begun with n8n, exploring its workflow automation features. Mention that the post itself was automated using n8n. End with a question asking the audience what task they would automate in their life.  use 3–5 relevant hashtags",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        80,
+        0
+      ],
+      "id": "14e49301-3071-41f7-81f6-3d5717c7a455",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        80,
+        208
+      ],
+      "id": "25136ecf-e314-4e20-80d3-9f9f80aac07b",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "ufaB9Joz3Qx6naXi",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "person": "waePqDRqm_",
+        "text": "={{ $('AI Agent').item.json.output }}",
+        "shareMediaCategory": "IMAGE",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.linkedIn",
+      "typeVersion": 1,
+      "position": [
+        608,
+        -48
+      ],
+      "id": "6e416f93-1bb0-461e-afd2-becc54a07434",
+      "name": "Create a post",
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "RO0Ea7Ns0KptTnJ0",
+          "name": "LinkedIn account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "1ap9InRZnowSvNLWt2YMpIqdoDpWWMJX5",
+          "mode": "list",
+          "cachedResultName": "Screenshot (11).png",
+          "cachedResultUrl": "https://drive.google.com/file/d/1ap9InRZnowSvNLWt2YMpIqdoDpWWMJX5/view?usp=drivesdk"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        400,
+        -144
+      ],
+      "id": "54cdc12d-3e96-4de0-b13c-ebc10c847490",
+      "name": "Download file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "WJmv2ZQUO84wWG93",
+          "name": "Google Drive account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "Create a post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "d2742370-81fb-4349-b8c4-8b0dc19f822c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a4e207d508e156563b7e899e37fc9b8b58e53901250d58effe470d3fbfce894a"
+  },
+  "id": "CIMqwbuKLiZNeYNR",
+  "tags": []
+}
